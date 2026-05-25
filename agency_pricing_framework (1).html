@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agency Pricing & Packaging Framework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0d0b;
+    --ink2: #3a3830;
+    --ink3: #6b6860;
+    --paper: #faf9f6;
+    --paper2: #f2f0ea;
+    --paper3: #e8e4d9;
+    --gold: #b8860b;
+    --gold-light: #f5e9c4;
+    --gold-mid: #d4a017;
+    --teal: #1a5f6e;
+    --teal-light: #d4edf2;
+    --rose: #8b2e3a;
+    --rose-light: #f5dde0;
+    --forest: #2d5016;
+    --forest-light: #ddebd1;
+    --accent: #c9621c;
+    --accent-light: #fce8d6;
+    --border: rgba(14,13,11,0.12);
+    --shadow: 0 2px 12px rgba(14,13,11,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--ink);
+    padding: 0 32px;
+    display: flex; align-items: center; gap: 0;
+    height: 52px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-brand { color: var(--gold-mid); font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; margin-right: 32px; white-space: nowrap; }
+  .nav-links { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0 14px;
+    height: 52px;
+    display: flex; align-items: center;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+  .nav-link:hover { color: rgba(255,255,255,0.9); }
+  .nav-link.active { color: var(--gold-mid); border-bottom-color: var(--gold-mid); }
+
+  /* LAYOUT */
+  main { margin-top: 52px; max-width: 960px; margin-left: auto; margin-right: auto; padding: 48px 32px 80px; }
+
+  /* SECTIONS */
+  .section { display: none; animation: fadein 0.25s ease; }
+  .section.active { display: block; }
+  @keyframes fadein { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+  /* TYPOGRAPHY */
+  .page-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700; line-height: 1.2; color: var(--ink); margin-bottom: 12px; }
+  h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; color: var(--ink); margin: 40px 0 16px; }
+  h3 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 24px 0 10px; }
+  h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink3); margin: 16px 0 8px; }
+  p { color: var(--ink2); margin-bottom: 12px; }
+  .lead { font-size: 17px; line-height: 1.8; color: var(--ink2); max-width: 720px; margin-bottom: 32px; }
+  strong { color: var(--ink); font-weight: 600; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 24px 0;
+    border-left: 3px solid;
+  }
+  .callout-gold { background: var(--gold-light); border-color: var(--gold); }
+  .callout-teal { background: var(--teal-light); border-color: var(--teal); }
+  .callout-rose { background: var(--rose-light); border-color: var(--rose); }
+  .callout-forest { background: var(--forest-light); border-color: var(--forest); }
+  .callout-accent { background: var(--accent-light); border-color: var(--accent); }
+  .callout-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .callout-gold .callout-label { color: var(--gold); }
+  .callout-teal .callout-label { color: var(--teal); }
+  .callout-rose .callout-label { color: var(--rose); }
+  .callout-forest .callout-label { color: var(--forest); }
+  .callout-accent .callout-label { color: var(--accent); }
+
+  /* CARDS GRID */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin: 24px 0; }
+  .card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+  .card-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .card p { font-size: 14px; color: var(--ink3); margin: 0; }
+
+  /* PRICING TIERS */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin: 28px 0; }
+  .pricing-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 20px;
+    position: relative;
+    box-shadow: var(--shadow);
+  }
+  .pricing-card.featured {
+    border: 2px solid var(--gold);
+    background: linear-gradient(160deg, #fffdf5 0%, white 100%);
+  }
+  .pricing-badge {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: white; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; padding: 3px 12px; border-radius: 99px;
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .pricing-tier-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 6px; }
+  .pricing-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .pricing-price { font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1; margin: 10px 0 4px; }
+  .pricing-price span { font-size: 14px; font-weight: 400; color: var(--ink3); }
+  .pricing-tagline { font-size: 13px; color: var(--ink3); margin-bottom: 16px; line-height: 1.5; }
+  .pricing-features { list-style: none; padding: 0; }
+  .pricing-features li { font-size: 13px; color: var(--ink2); padding: 5px 0; border-bottom: 1px solid var(--paper3); display: flex; align-items: flex-start; gap: 8px; }
+  .pricing-features li:last-child { border-bottom: none; }
+  .pricing-features li::before { content: '✓'; color: var(--forest); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* TABLE */
+  .framework-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+  .framework-table th { background: var(--ink); color: white; padding: 10px 14px; text-align: left; font-weight: 500; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .framework-table td { padding: 10px 14px; border-bottom: 1px solid var(--paper3); vertical-align: top; }
+  .framework-table tr:last-child td { border-bottom: none; }
+  .framework-table tr:nth-child(even) td { background: var(--paper2); }
+  .framework-table .tag {
+    display: inline-block;
+    padding: 2px 9px; border-radius: 99px; font-size: 11px; font-weight: 600;
+    margin: 1px 2px;
+  }
+  .tag-gold { background: var(--gold-light); color: var(--gold); }
+  .tag-teal { background: var(--teal-light); color: var(--teal); }
+  .tag-rose { background: var(--rose-light); color: var(--rose); }
+  .tag-forest { background: var(--forest-light); color: var(--forest); }
+  .tag-accent { background: var(--accent-light); color: var(--accent); }
+
+  /* FORMULA BOX */
+  .formula {
+    background: var(--ink);
+    color: white;
+    border-radius: 10px;
+    padding: 22px 28px;
+    margin: 20px 0;
+    font-family: 'DM Sans', monospace;
+  }
+  .formula-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-mid); margin-bottom: 10px; font-weight: 600; }
+  .formula-body { font-size: 16px; font-weight: 500; line-height: 1.8; color: #f0ede4; }
+  .formula-body .highlight { color: var(--gold-mid); font-weight: 700; }
+  .formula-note { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 10px; }
+
+  /* DECISION TREE */
+  .decision-tree { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 28px; margin: 24px 0; }
+  .dt-question { font-weight: 600; color: var(--ink); font-size: 15px; margin-bottom: 12px; padding-left: 14px; border-left: 3px solid var(--gold); }
+  .dt-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .dt-branch { background: var(--paper2); border-radius: 8px; padding: 12px 14px; font-size: 13px; }
+  .dt-branch strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .dt-branch.yes strong { color: var(--forest); }
+  .dt-branch.no strong { color: var(--rose); }
+  .dt-result { font-size: 13px; color: var(--ink2); }
+
+  /* STEPS */
+  .steps { counter-reset: steps; margin: 20px 0; }
+  .step { display: flex; gap: 16px; margin-bottom: 20px; }
+  .step-num {
+    counter-increment: steps;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--ink); color: white;
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .step-num::before { content: counter(steps); }
+  .step-content h3 { margin: 0 0 6px; font-size: 15px; }
+  .step-content p { margin: 0; font-size: 14px; color: var(--ink2); }
+
+  /* SEGMENT PILLS */
+  .segments { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+  .segment {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    cursor: default;
+    background: white;
+    transition: box-shadow 0.2s;
+  }
+  .segment:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  .segment-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-bottom: 2px; }
+
+  /* PROFIT CALC */
+  .calc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 28px; margin: 24px 0; }
+  .calc-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--paper3); font-size: 14px; }
+  .calc-row:last-child { border-bottom: none; }
+  .calc-row.total { font-weight: 700; font-size: 16px; padding-top: 14px; margin-top: 6px; border-top: 2px solid var(--ink); border-bottom: none; }
+  .calc-row .label { color: var(--ink2); }
+  .calc-row .value { font-weight: 600; }
+  .calc-row .value.neg { color: var(--rose); }
+  .calc-row .value.pos { color: var(--forest); }
+
+  /* TWO-COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0; }
+  @media (max-width: 640px) {
+    .two-col { grid-template-columns: 1fr; }
+    .dt-branches { grid-template-columns: 1fr; }
+    h1 { font-size: 28px; }
+    main { padding: 32px 20px 60px; }
+    nav { padding: 0 16px; }
+  }
+
+  /* QUOTE */
+  blockquote {
+    border-left: 3px solid var(--gold);
+    padding: 12px 20px;
+    margin: 20px 0;
+    background: var(--gold-light);
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: var(--ink2);
+  }
+  blockquote cite { display: block; font-style: normal; font-size: 12px; color: var(--ink3); margin-top: 6px; font-weight: 600; }
+
+  /* TIER COMPARISON */
+  .stage-bar { display: flex; gap: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin: 20px 0; }
+  .stage-item { flex: 1; padding: 14px 16px; font-size: 13px; border-right: 1px solid var(--border); }
+  .stage-item:last-child { border-right: none; }
+  .stage-item h4 { font-size: 11px; margin: 0 0 4px; }
+  .stage-item p { font-size: 12px; color: var(--ink3); margin: 0; }
+  .stage-item.active { background: var(--ink); }
+  .stage-item.active h4, .stage-item.active p { color: rgba(255,255,255,0.85); }
+  .stage-item.active h4 { color: var(--gold-mid); }
+
+  /* INDEX TABLE */
+  .index-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 24px 0; }
+  .index-card {
+    background: white; border: 1px solid var(--border); border-radius: 8px;
+    padding: 16px 18px; cursor: pointer; transition: all 0.18s;
+    text-decoration: none; display: block;
+  }
+  .index-card:hover { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-light); }
+  .index-card .idx-num { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 4px; }
+  .index-card .idx-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Agency Playbook</span>
+  <div class="nav-links">
+    <a class="nav-link active" href="#" onclick="show('overview')">Overview</a>
+    <a class="nav-link" href="#" onclick="show('pricing-models')">Pricing Models</a>
+    <a class="nav-link" href="#" onclick="show('packaging')">Packaging</a>
+    <a class="nav-link" href="#" onclick="show('tiers')">Sample Tiers</a>
+    <a class="nav-link" href="#" onclick="show('qualification')">Qualification</a>
+    <a class="nav-link" href="#" onclick="show('profit')">Profit System</a>
+    <a class="nav-link" href="#" onclick="show('positioning')">Positioning</a>
+    <a class="nav-link" href="#" onclick="show('discovery')">Discovery Call</a>
+    <a class="nav-link" href="#" onclick="show('upsells')">Upsells & LTV</a>
+    <a class="nav-link" href="#" onclick="show('scaling')">Scaling</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- OVERVIEW -->
+<div class="section active" id="s-overview">
+  <div class="page-label">Complete Strategic Framework</div>
+  <h1>Agency Pricing &<br>Packaging Playbook</h1>
+  <p class="lead">A complete, repeatable system for pricing confidently, packaging strategically, and scaling your fashion-niche AI + digital marketing agency — from local Sri Lankan clients to international markets.</p>
+
+  <div class="callout callout-gold">
+    <div class="callout-label">Core Principle</div>
+    <p style="margin:0"><strong>Price is not just revenue — it is positioning.</strong> How you price signals who you are for, what results you deliver, and what kind of client relationship you create. This playbook treats pricing as a strategic system, not a number you guess at.</p>
+  </div>
+
+  <h2>Your Current Stage & What It Means</h2>
+  <div class="stage-bar">
+    <div class="stage-item">
+      <h4>Stage 1</h4>
+      <p>Freelancer / No positioning</p>
+    </div>
+    <div class="stage-item active">
+      <h4>Stage 2 — You Are Here</h4>
+      <p>Local agency, building proof, niche emerging</p>
+    </div>
+    <div class="stage-item">
+      <h4>Stage 3</h4>
+      <p>Productized agency, referral engine, stable MRR</p>
+    </div>
+    <div class="stage-item">
+      <h4>Stage 4</h4>
+      <p>Premium niche authority, international clients</p>
+    </div>
+  </div>
+  <p>Being at Stage 2 means you should be transitioning from ad-hoc quoting to structured packages. You have enough service range to create tiered offers. Your job right now is to <strong>build repeatable delivery, accumulate proof, and raise prices 15–25% with each new case study.</strong></p>
+
+  <h2>The 10 Pricing Variables (Your Framework)</h2>
+  <p>You already identified these correctly. Here is how to operationalize each one:</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon" style="background:#f5e9c4">💡</div>
+      <h3>Perceived Value</h3>
+      <p>Value is determined by the client's perceived ROI — not your hours. Always anchor to business outcomes (more sales, more reach, more conversions), not deliverables.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#d4edf2">🎯</div>
+      <h3>Client Type</h3>
+      <p>A 5-store chain and a home-based boutique have radically different budgets, risk tolerance, and sophistication. Segment clients before pricing.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#ddebd1">📈</div>
+      <h3>Results Potential</h3>
+      <p>If a client does $50K/month and you could lift that 20%, you are worth $10K+ to them per month. Price relative to potential outcome, not your costs.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#fce8d6">⚙️</div>
+      <h3>Delivery Complexity</h3>
+      <p>AI video + Meta ads + automation is 10× harder than social posts. Price for complexity, learning curve, tool costs, and revision cycles.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#f5dde0">🏆</div>
+      <h3>Brand Trust</h3>
+      <p>Until you have 5–10 case studies, clients pay a "trust discount." Every result you document removes that discount. Build proof aggressively.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#f5e9c4">📊</div>
+      <h3>Cost Structure</h3>
+      <p>Know your cost-per-service (tools, labor, time) before quoting. Never price without knowing your floor. Minimum 40% gross margin on every engagement.</p>
+    </div>
+  </div>
+
+  <h2>Navigate This Playbook</h2>
+  <div class="index-grid">
+    <a class="index-card" href="#" onclick="show('pricing-models')"><div class="idx-num">01</div><div class="idx-title">7 Pricing Models & When to Use Each</div></a>
+    <a class="index-card" href="#" onclick="show('packaging')"><div class="idx-num">02</div><div class="idx-title">Packaging Architecture & Offer Design</div></a>
+    <a class="index-card" href="#" onclick="show('tiers')"><div class="idx-num">03</div><div class="idx-title">Sample Packages & Pricing Tiers</div></a>
+    <a class="index-card" href="#" onclick="show('qualification')"><div class="idx-num">04</div><div class="idx-title">Client Qualification & Segmentation</div></a>
+    <a class="index-card" href="#" onclick="show('profit')"><div class="idx-num">05</div><div class="idx-title">Profit Analysis & Capacity Planning</div></a>
+    <a class="index-card" href="#" onclick="show('positioning')"><div class="idx-num">06</div><div class="idx-title">Premium Positioning & Value Communication</div></a>
+    <a class="index-card" href="#" onclick="show('discovery')"><div class="idx-num">07</div><div class="idx-title">Discovery Call & Proposal System</div></a>
+    <a class="index-card" href="#" onclick="show('upsells')"><div class="idx-num">08</div><div class="idx-title">Upsells, Retainers & Client LTV</div></a>
+    <a class="index-card" href="#" onclick="show('scaling')"><div class="idx-num">09</div><div class="idx-title">International Scaling Roadmap</div></a>
+  </div>
+</div>
+
+
+<!-- PRICING MODELS -->
+<div class="section" id="s-pricing-models">
+  <div class="page-label">Section 01</div>
+  <h1>Pricing Models</h1>
+  <p class="lead">Each model serves a different strategic purpose. Elite agencies don't use one model — they layer multiple models across their service portfolio.</p>
+
+  <table class="framework-table">
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>How It Works</th>
+        <th>Best For</th>
+        <th>Pros</th>
+        <th>Cons</th>
+        <th>Your Use Case</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Retainer (Monthly)</strong></td>
+        <td>Fixed monthly fee for defined ongoing scope</td>
+        <td>Ongoing management: Meta ads, automation maintenance, content</td>
+        <td>Predictable MRR, long-term relationships, cash flow stability</td>
+        <td>Scope creep if poorly defined; clients want "value" monthly</td>
+        <td><span class="tag tag-forest">Primary</span> Use for Meta ads + content management</td>
+      </tr>
+      <tr>
+        <td><strong>Productized Service</strong></td>
+        <td>Fixed scope, fixed price, standardized delivery</td>
+        <td>AI images, AI video packages, website builds</td>
+        <td>Scalable, fast to sell, repeatable delivery SOPs</td>
+        <td>Less flexibility; perceived as "off-shelf"</td>
+        <td><span class="tag tag-teal">Core</span> Build this for AI content and web dev</td>
+      </tr>
+      <tr>
+        <td><strong>Project-Based</strong></td>
+        <td>One-time fee for a defined deliverable</td>
+        <td>Website builds, sales agent setup, automation setup</td>
+        <td>Clear start/end, easier to scope</td>
+        <td>No recurring revenue; constant need to sell</td>
+        <td><span class="tag tag-gold">Entry</span> Use as door-opener, upsell to retainer</td>
+      </tr>
+      <tr>
+        <td><strong>Value-Based</strong></td>
+        <td>Priced on ROI delivered to client, not your costs</td>
+        <td>High-revenue clients where you can quantify impact</td>
+        <td>Highest possible margin; aligns incentives</td>
+        <td>Hard to justify early-stage; requires trust and data</td>
+        <td><span class="tag tag-rose">Aspire</span> Move toward this as you accumulate results</td>
+      </tr>
+      <tr>
+        <td><strong>Performance-Based</strong></td>
+        <td>Base fee + bonus if KPIs hit (ROAS, leads, revenue)</td>
+        <td>Meta ads for established brands with clear revenue tracking</td>
+        <td>Clients love it; you earn more when you perform</td>
+        <td>Requires clean attribution; you absorb downside risk</td>
+        <td><span class="tag tag-accent">Selective</span> Use only with trackable clients + base fee</td>
+      </tr>
+      <tr>
+        <td><strong>Tiered Packages</strong></td>
+        <td>Good / Better / Best bundles at different price points</td>
+        <td>First-time clients, clear scope decisions</td>
+        <td>Anchoring psychology drives upgrades; predictable</td>
+        <td>Middle tier dilution if not designed carefully</td>
+        <td><span class="tag tag-forest">Core</span> Primary packaging architecture</td>
+      </tr>
+      <tr>
+        <td><strong>Equity / Rev Share</strong></td>
+        <td>Reduced/no fee in exchange for % revenue or equity</td>
+        <td>High-potential startups where cash is constrained</td>
+        <td>Massive upside if brand scales</td>
+        <td>High risk; hard to exit; cash flow zero</td>
+        <td><span class="tag tag-rose">Avoid</span> Too early-stage for this; only if brand is exceptional</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>The Elite Agency Layering Strategy</h2>
+  <div class="callout callout-teal">
+    <div class="callout-label">Strategic Framework</div>
+    <p style="margin:0">Elite agencies use <strong>project fees as door-openers</strong> → convert to <strong>retainers for recurring work</strong> → layer in <strong>performance bonuses for high-value clients</strong> → eventually move to <strong>value-based pricing</strong> once proof is established. This is your progression path.</p>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3>The Commodity Trap (What to Avoid)</h3>
+      <p>Commodity pricing happens when you compete on:</p>
+      <ul style="color:var(--ink2); padding-left:18px; font-size:14px; line-height:2;">
+        <li>Price per post / price per reel</li>
+        <li>Lower hourly rate than competitors</li>
+        <li>Deliverable count ("10 posts for $200")</li>
+        <li>No positioning — "we do everything"</li>
+      </ul>
+      <p>When you compete on price, you attract clients who compete on price. These clients are the hardest to work with, the first to leave, and the most likely to ask for discounts.</p>
+    </div>
+    <div>
+      <h3>The Premium Escape Route</h3>
+      <p>Premium pricing happens when you compete on:</p>
+      <ul style="color:var(--ink2); padding-left:18px; font-size:14px; line-height:2;">
+        <li>Outcomes and ROI, not deliverables</li>
+        <li>Deep niche specialization (fashion only)</li>
+        <li>Proprietary processes and systems</li>
+        <li>Proof of results and case studies</li>
+        <li>Scarcity — "we only take 8 clients/month"</li>
+      </ul>
+      <p>When you compete on results and expertise, price becomes secondary for quality clients. The client asking "why are you more expensive?" is not your target client.</p>
+    </div>
+  </div>
+
+  <h2>Transitioning from Freelancer → Agency Pricing</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Stop selling hours or tasks — sell outcomes</h3>
+        <p>Instead of "Meta Ads Management — LKR 30,000/month," say "Fashion Brand Growth System — Meta Ads + Creative + Optimization — from LKR 75,000/month." The second is a system with a result. The first is a service with a price.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Raise prices 20% every 2–3 new clients</h3>
+        <p>Every new case study you add is evidence of results. Use that evidence to justify higher prices. Keep existing clients at their rate (or grandfathered slightly higher) — raise only for new clients.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Create a minimum engagement threshold</h3>
+        <p>Set a minimum monthly retainer ($300–$500 USD at current stage, increasing over time). This automatically filters low-quality clients without a difficult conversation.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Introduce a "strategy fee" or onboarding fee</h3>
+        <p>Charge a one-time setup/onboarding fee (30–50% of first month) on all new engagements. This filters tire-kickers, compensates for setup time, and creates psychological commitment.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Never compete on price — compete on certainty</h3>
+        <p>Your key differentiator is "we have done this for fashion brands specifically." That specificity reduces perceived risk for the client and justifies premium pricing better than any feature list.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PACKAGING -->
+<div class="section" id="s-packaging">
+  <div class="page-label">Section 02</div>
+  <h1>Packaging Architecture</h1>
+  <p class="lead">Packaging is the bridge between what you do and what clients want to buy. Done right, packaging makes the premium option feel like the obvious choice.</p>
+
+  <h2>The 3 Packaging Philosophies</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon" style="background:#f5e9c4">📦</div>
+      <h3>Deliverable Packaging</h3>
+      <p><strong>What you get:</strong> "10 posts, 2 reels, 1 ad campaign." Common, easy to understand, but commoditizes your work and invites price comparison.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#d4edf2">🎯</div>
+      <h3>Outcome Packaging</h3>
+      <p><strong>What you achieve:</strong> "Grow your online sales by building a content and ads system for your fashion brand." Harder to compare, justifies premium pricing, aligns with client goals.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#ddebd1">🚀</div>
+      <h3>System Packaging</h3>
+      <p><strong>What you build:</strong> "A complete AI-powered fashion growth engine: content, ads, automation, and conversion." Highest perceived value. Positions you as a strategic partner, not a vendor.</p>
+    </div>
+  </div>
+
+  <div class="callout callout-gold">
+    <div class="callout-label">Recommendation</div>
+    <p style="margin:0">Use <strong>System Packaging for your premium tiers</strong> and Outcome Packaging for your mid-tier. Reserve Deliverable Packaging only for entry-level or one-off products. Never lead with deliverables — lead with the transformation.</p>
+  </div>
+
+  <h2>The Good–Better–Best Architecture</h2>
+  <p>The 3-tier model is the most psychologically powerful packaging structure. Here's why and how it works:</p>
+
+  <div class="formula">
+    <div class="formula-title">Anchoring Psychology</div>
+    <div class="formula-body">
+      Tier 1 (Entry) = Makes Tier 2 look affordable<br>
+      Tier 2 (Core) = <span class="highlight">Your target sale — design everything around this</span><br>
+      Tier 3 (Premium) = Makes Tier 2 look reasonable AND generates premium revenue
+    </div>
+    <div class="formula-note">Most clients should naturally anchor on Tier 2. If everyone buys Tier 1, your Tier 2 is too expensive. If everyone buys Tier 3, raise all prices.</div>
+  </div>
+
+  <h3>The "Obvious Choice" Design Principle</h3>
+  <p>For clients to feel Tier 2 is an obvious decision:</p>
+  <ul style="color:var(--ink2); padding-left:18px; font-size:14px; line-height:2.2; margin-bottom:16px;">
+    <li>Tier 1 should feel <strong>meaningfully limited</strong> — not just "less" but missing something critical</li>
+    <li>Tier 2 should feel <strong>complete</strong> — everything needed to get results</li>
+    <li>Tier 3 should feel <strong>premium and exclusive</strong> — not just "more" but a different category of service</li>
+    <li>The <strong>price gap</strong> between Tier 1→2 should feel justified; between Tier 2→3 it should feel aspirational</li>
+  </ul>
+
+  <h2>Balancing Customization vs Standardization</h2>
+  <div class="two-col">
+    <div>
+      <h3>Standardize the Core (70%)</h3>
+      <p>The core delivery — the process, tools, templates, reporting — should be fully standardized. This is your "factory floor." Same onboarding, same tools, same reporting format, same creative brief process.</p>
+      <div class="callout callout-forest" style="margin-top:12px">
+        <div class="callout-label">Standardize</div>
+        <p style="margin:0; font-size:13px;">Onboarding SOPs, reporting dashboards, ad account structures, AI content workflows, automation templates, proposal format</p>
+      </div>
+    </div>
+    <div>
+      <h3>Customize the Surface (30%)</h3>
+      <p>What clients see — the strategy, the creative direction, the brand voice — should feel custom. But it's built on a standard framework with brand-specific inputs.</p>
+      <div class="callout callout-teal" style="margin-top:12px">
+        <div class="callout-label">Customize</div>
+        <p style="margin:0; font-size:13px;">Brand visual style, copy tone, specific campaign strategy, audience targeting decisions, communication cadence</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Package Design Rules</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Name packages after outcomes, not features</h3>
+        <p>Not "Silver / Gold / Platinum." Instead: <strong>"Launch / Grow / Dominate"</strong> or <strong>"Starter / Growth Engine / Market Leader."</strong> The name should tell the client where they're going.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Lead with what the client gets, not what you do</h3>
+        <p>Every bullet in your package should describe a client benefit or outcome, not a service task. "AI-generated product images that stop scroll" not "8 AI image renders per month."</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Use a "hero deliverable" as the centerpiece</h3>
+        <p>Each package should have one standout deliverable that defines it — something the client values most. For fashion brands this might be: a monthly AI video commercial, a fully built Meta funnel, or an AI sales agent on their website.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Bundle strategically — not randomly</h3>
+        <p>Bundle services that <strong>compound each other.</strong> AI images + Meta ads + landing page = a complete conversion funnel. Each piece makes the other pieces more effective. Never bundle unrelated services just to fill a package.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Make the upgrade decision easy</h3>
+        <p>The question "should I upgrade?" should answer itself by making the next tier's value obvious. Add an "upgrade CTA" in your reporting and client conversations: "You're at the Grow tier — here's what adding the Dominate tier would do for your results."</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Is Packages the Right Model?</h2>
+  <p>For your business stage and service mix, yes — but use a <strong>hybrid model:</strong></p>
+  <table class="framework-table">
+    <thead><tr><th>Service</th><th>Best Model</th><th>Rationale</th></tr></thead>
+    <tbody>
+      <tr><td>Meta Ads Management</td><td>Monthly Retainer (tiered)</td><td>Ongoing, measurable, high perceived value</td></tr>
+      <tr><td>AI Images</td><td>Productized (add-on or standalone)</td><td>Easy to scope and deliver repeatedly</td></tr>
+      <tr><td>AI Video / Commercials</td><td>Productized or included in high tiers</td><td>High value, differentiating — use as upsell or premium-tier anchor</td></tr>
+      <tr><td>Website Development</td><td>Project-based → upsell to maintenance retainer</td><td>One-time deliverable; build maintenance MRR after</td></tr>
+      <tr><td>AI Chat/Sales Agent</td><td>Setup fee + monthly maintenance</td><td>One-time setup + recurring for hosting/maintenance</td></tr>
+      <tr><td>WhatsApp Automations</td><td>Setup fee + monthly platform fee</td><td>Tool-based; needs ongoing management</td></tr>
+      <tr><td>Conversion Systems</td><td>Strategy + build fee (project)</td><td>Defined deliverable; audit and rebuild cycles</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- SAMPLE TIERS -->
+<div class="section" id="s-tiers">
+  <div class="page-label">Section 03</div>
+  <h1>Sample Packages & Pricing</h1>
+  <p class="lead">Below are sample tier structures designed for your fashion-niche agency. Prices shown in USD — multiply for LKR equivalent based on your market rate (approx. LKR 300–320 per USD as of 2024).</p>
+
+  <div class="callout callout-accent">
+    <div class="callout-label">Important Pricing Caveat</div>
+    <p style="margin:0">These are reference prices, not fixed quotes. Actual pricing must account for your cost structure, local market demand, and client revenue potential. Use the Profit Framework (Section 05) to validate every price before publishing.</p>
+  </div>
+
+  <h2>Core Retainer Packages — "Fashion Brand Growth System"</h2>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-tier-label">Entry Tier</div>
+      <div class="pricing-name">Launch</div>
+      <div class="pricing-price">$350<span>/month</span></div>
+      <div class="pricing-tagline">For emerging fashion brands ready to build their first digital presence and ad system.</div>
+      <ul class="pricing-features">
+        <li>Meta Ads Management (1 campaign)</li>
+        <li>Monthly ad budget: up to $500</li>
+        <li>8 AI-generated product images</li>
+        <li>Monthly performance report</li>
+        <li>WhatsApp inquiry automation (basic)</li>
+        <li>Bi-weekly strategy check-in</li>
+      </ul>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-badge">Most Popular</div>
+      <div class="pricing-tier-label">Core Tier</div>
+      <div class="pricing-name">Grow</div>
+      <div class="pricing-price">$750<span>/month</span></div>
+      <div class="pricing-tagline">For fashion brands ready to scale with a full content and ads engine.</div>
+      <ul class="pricing-features">
+        <li>Meta Ads Management (3 campaigns)</li>
+        <li>Monthly ad budget: up to $2,000</li>
+        <li>20 AI product images + 2 AI video ads</li>
+        <li>Full-funnel ad strategy (Awareness + Retargeting)</li>
+        <li>WhatsApp automation + lead nurture sequence</li>
+        <li>Monthly conversion audit</li>
+        <li>Dedicated account manager</li>
+        <li>Weekly performance report + calls</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tier-label">Premium Tier</div>
+      <div class="pricing-name">Dominate</div>
+      <div class="pricing-price">$1,500<span>/month</span></div>
+      <div class="pricing-tagline">For established fashion brands ready to own their market and automate their revenue system.</div>
+      <ul class="pricing-features">
+        <li>Full Meta + Instagram Ads Management (unlimited campaigns)</li>
+        <li>Monthly ad budget: up to $5,000</li>
+        <li>40 AI images + 4 AI video commercials</li>
+        <li>AI Sales Agent (website + WhatsApp)</li>
+        <li>Full conversion system: landing pages, flows, retargeting</li>
+        <li>Custom WhatsApp broadcast automations</li>
+        <li>Monthly strategy session with founder</li>
+        <li>Priority support (24hr response)</li>
+        <li>Quarterly brand review and repositioning</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Standalone / Productized Services</h2>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-tier-label">Product</div>
+      <div class="pricing-name">AI Brand Shoot</div>
+      <div class="pricing-price">$200<span> one-time</span></div>
+      <div class="pricing-tagline">A complete set of AI-generated product images for a collection.</div>
+      <ul class="pricing-features">
+        <li>30 AI-generated product images</li>
+        <li>3 model styles / backgrounds</li>
+        <li>4K resolution, brand-guided</li>
+        <li>Delivered in 5 business days</li>
+        <li>2 revision rounds</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tier-label">Product</div>
+      <div class="pricing-name">Fashion Commercial</div>
+      <div class="pricing-price">$350<span> one-time</span></div>
+      <div class="pricing-tagline">A 15–30 second AI video ad for your brand.</div>
+      <ul class="pricing-features">
+        <li>1 × 15–30s AI video commercial</li>
+        <li>Script + visual direction included</li>
+        <li>Brand-matched music + captions</li>
+        <li>Delivered in 7 business days</li>
+        <li>Meta/Instagram-ready formats</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tier-label">Project</div>
+      <div class="pricing-name">Website Build</div>
+      <div class="pricing-price">$800<span> one-time</span></div>
+      <div class="pricing-tagline">A conversion-optimized fashion brand website.</div>
+      <ul class="pricing-features">
+        <li>5–8 page fashion e-commerce/brochure site</li>
+        <li>Mobile-first responsive design</li>
+        <li>WhatsApp/contact integration</li>
+        <li>SEO basics + Google Analytics</li>
+        <li>Delivered in 14 business days</li>
+        <li>Add-on: $80/month maintenance</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tier-label">Project + Retainer</div>
+      <div class="pricing-name">AI Sales Agent</div>
+      <div class="pricing-price">$400<span> setup</span></div>
+      <div class="pricing-tagline">An AI-powered sales and inquiry agent for website and WhatsApp.</div>
+      <ul class="pricing-features">
+        <li>Custom AI chat agent trained on your catalog</li>
+        <li>Website widget + WhatsApp integration</li>
+        <li>Handles: sizing, availability, ordering, FAQs</li>
+        <li>Lead capture and CRM sync</li>
+        <li>+ $120/month for hosting and maintenance</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>LKR Reference Pricing (Local Market)</h2>
+  <table class="framework-table">
+    <thead><tr><th>Package / Service</th><th>USD</th><th>LKR (approx.)</th><th>Client Profile</th></tr></thead>
+    <tbody>
+      <tr><td>Launch Retainer</td><td>$350/mo</td><td>LKR 110,000/mo</td><td>Small boutique, 1–3 store chain</td></tr>
+      <tr><td>Grow Retainer</td><td>$750/mo</td><td>LKR 237,000/mo</td><td>Mid-size brand, online + offline, $20K–50K/mo revenue</td></tr>
+      <tr><td>Dominate Retainer</td><td>$1,500/mo</td><td>LKR 475,000/mo</td><td>Established fashion brand, regional presence</td></tr>
+      <tr><td>AI Brand Shoot</td><td>$200</td><td>LKR 63,000</td><td>Any fashion brand, product launch</td></tr>
+      <tr><td>AI Commercial</td><td>$350</td><td>LKR 110,000</td><td>Brand with ad budget, seasonal campaign</td></tr>
+      <tr><td>Website Build</td><td>$800</td><td>LKR 253,000</td><td>New or rebranding fashion brand</td></tr>
+      <tr><td>AI Sales Agent</td><td>$400 + $120/mo</td><td>LKR 127K + LKR 38K/mo</td><td>E-commerce or DM-heavy fashion brand</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-teal">
+    <div class="callout-label">Negotiation Floor Rule</div>
+    <p style="margin:0">Never negotiate below your profit floor (see Section 05). If a client wants a lower price, offer a <strong>smaller scope</strong> — not a discount. "I can do the Launch package for that budget, which includes X and Y but not Z." This preserves margins and positions you correctly.</p>
+  </div>
+</div>
+
+
+<!-- QUALIFICATION -->
+<div class="section" id="s-qualification">
+  <div class="page-label">Section 04</div>
+  <h1>Client Qualification & Segmentation</h1>
+  <p class="lead">The client you say no to is as important as the client you say yes to. A clear qualification system protects your margins, your team's energy, and your agency's reputation.</p>
+
+  <h2>The Client Segmentation Model</h2>
+  <div class="segments">
+    <div class="segment" style="border-color:var(--forest); background:var(--forest-light)">
+      <div class="segment-label" style="color:var(--forest)">Tier A — Ideal</div>
+      <div style="font-size:13px; font-weight:600; margin:4px 0">Dream Clients</div>
+      <div style="font-size:12px; color:var(--ink2)">Established brand, existing ad budget, results-focused, open to systems, respect expertise. Happy to pay premium.</div>
+    </div>
+    <div class="segment" style="border-color:var(--teal); background:var(--teal-light)">
+      <div class="segment-label" style="color:var(--teal)">Tier B — Good</div>
+      <div style="font-size:13px; font-weight:600; margin:4px 0">Growth Clients</div>
+      <div style="font-size:12px; color:var(--ink2)">Growing brand, tight budget but willing to invest, some education needed, reasonable expectations. Good for case studies.</div>
+    </div>
+    <div class="segment" style="border-color:var(--gold); background:var(--gold-light)">
+      <div class="segment-label" style="color:var(--gold)">Tier C — Caution</div>
+      <div style="font-size:13px; font-weight:600; margin:4px 0">Risky Clients</div>
+      <div style="font-size:12px; color:var(--ink2)">Price-sensitive, micro-managing, unclear goals, "test with small budget" mentality. Proceed carefully with premium tier or decline.</div>
+    </div>
+    <div class="segment" style="border-color:var(--rose); background:var(--rose-light)">
+      <div class="segment-label" style="color:var(--rose)">Tier D — Avoid</div>
+      <div style="font-size:13px; font-weight:600; margin:4px 0">Problem Clients</div>
+      <div style="font-size:12px; color:var(--ink2)">Bargaining before knowing scope, no budget clarity, "I'll pay if I see results first," multiple bad agency experiences, disrespectful. Decline.</div>
+    </div>
+  </div>
+
+  <h2>Client Qualification Scorecard</h2>
+  <p>Score prospects 1–3 on each dimension. Minimum score of 15 to proceed. Below 12 → decline or refer.</p>
+  <table class="framework-table">
+    <thead><tr><th>Dimension</th><th>Score 1 (Weak)</th><th>Score 2 (Decent)</th><th>Score 3 (Strong)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Budget Clarity</strong></td><td>No budget in mind, seeking cheapest option</td><td>Has range, somewhat flexible</td><td>Clear budget, understands investment</td></tr>
+      <tr><td><strong>Brand Quality</strong></td><td>No clear brand identity, no products yet</td><td>Decent brand, inconsistent presence</td><td>Established brand, strong product, active sales</td></tr>
+      <tr><td><strong>Decision Speed</strong></td><td>Multiple approvers, slow process</td><td>2–3 stakeholders, moderate pace</td><td>Decision-maker in the room, moves fast</td></tr>
+      <tr><td><strong>Goal Clarity</strong></td><td>"Just want more followers" / vague</td><td>General goals, some data</td><td>Specific KPIs, revenue targets, trackable</td></tr>
+      <tr><td><strong>Partnership Mindset</strong></td><td>Treats agency as vendor, wants control</td><td>Collaborative but needs some education</td><td>Respects expertise, open to strategy input</td></tr>
+      <tr><td><strong>Revenue Potential</strong></td><td>Tiny brand, very low revenue, no growth signal</td><td>Growing brand with clear market</td><td>Established revenue, clear upside potential</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The Qualification Decision Tree</h2>
+  <div class="decision-tree">
+    <div class="dt-question">Does the client have an existing product and some sales history?</div>
+    <div class="dt-branches">
+      <div class="dt-branch yes"><strong>Yes →</strong> <span class="dt-result">Proceed to budget qualification</span></div>
+      <div class="dt-branch no"><strong>No →</strong> <span class="dt-result">Offer a one-time brand audit or website build only. Do NOT offer retainer — no proven product = no results you can take credit for.</span></div>
+    </div>
+
+    <div class="dt-question">Is their available budget at least your Tier 1 minimum?</div>
+    <div class="dt-branches">
+      <div class="dt-branch yes"><strong>Yes →</strong> <span class="dt-result">Proceed to goal alignment</span></div>
+      <div class="dt-branch no"><strong>No →</strong> <span class="dt-result">Refer to a lower-cost solution, offer a productized one-time service, or decline. Never discount your retainer to accommodate underfunding.</span></div>
+    </div>
+
+    <div class="dt-question">Does the client understand that marketing is an investment, not a guaranteed cost?</div>
+    <div class="dt-branches">
+      <div class="dt-branch yes"><strong>Yes →</strong> <span class="dt-result">Qualified. Move to Discovery Call (Section 07).</span></div>
+      <div class="dt-branch no"><strong>No →</strong> <span class="dt-result">Education required. Share a case study. If they remain transactional after education, decline the engagement.</span></div>
+    </div>
+  </div>
+
+  <h2>Red Flags — Automatic Disqualifiers</h2>
+  <div class="two-col">
+    <div>
+      <h4 style="color:var(--rose)">Walk Away Immediately If:</h4>
+      <ul style="color:var(--ink2); padding-left:18px; font-size:14px; line-height:2.2;">
+        <li>"Can you work on commission only?"</li>
+        <li>"I've tried 3 agencies and none delivered"</li>
+        <li>"My nephew does it for free"</li>
+        <li>"I'll pay after I see results"</li>
+        <li>"Can you do it for half the price?"</li>
+        <li>Demands creative control on every asset</li>
+        <li>No clear product or sales channel</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color:var(--teal)">Proceed With Caution If:</h4>
+      <ul style="color:var(--ink2); padding-left:18px; font-size:14px; line-height:2.2;">
+        <li>Budget is at minimum threshold only</li>
+        <li>Has had 1 bad agency experience (get details)</li>
+        <li>Decision-maker isn't in the initial call</li>
+        <li>No clear marketing goal yet</li>
+        <li>Has active refund disputes with previous vendors</li>
+        <li>Wants results within 30 days</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- PROFIT SYSTEM -->
+<div class="section" id="s-profit">
+  <div class="page-label">Section 05</div>
+  <h1>Profit Analysis & Capacity Planning</h1>
+  <p class="lead">Healthy agencies maintain 45–65% gross margin on service revenue. Know your numbers before you quote. This is your financial operating system.</p>
+
+  <h2>Service Profit Formula</h2>
+  <div class="formula">
+    <div class="formula-title">Gross Profit Per Service</div>
+    <div class="formula-body">
+      Gross Profit = <span class="highlight">Client Price</span> − (Direct Labor Cost + Tool Costs + Ad Management Overhead)<br><br>
+      Gross Margin % = <span class="highlight">(Gross Profit ÷ Client Price)</span> × 100<br><br>
+      Target: <span class="highlight">≥ 50% gross margin</span> on every service line
+    </div>
+    <div class="formula-note">Direct Labor = hours × your effective hourly cost (salary/contractor rate). Tool Costs = pro-rated software (Midjourney, Meta API tools, CRM, etc.).</div>
+  </div>
+
+  <h2>Sample Profit Model — "Grow" Retainer at $750/month</h2>
+  <div class="calc-box">
+    <h4 style="margin:0 0 16px">Revenue & Costs Breakdown</h4>
+    <div class="calc-row"><span class="label">Client monthly fee</span><span class="value pos">+ $750.00</span></div>
+    <div class="calc-row"><span class="label">Meta Ads Management (8 hrs × $8/hr labor)</span><span class="value neg">− $64.00</span></div>
+    <div class="calc-row"><span class="label">AI Content Production (6 hrs × $8/hr)</span><span class="value neg">− $48.00</span></div>
+    <div class="calc-row"><span class="label">Client communication & reporting (4 hrs × $8/hr)</span><span class="value neg">− $32.00</span></div>
+    <div class="calc-row"><span class="label">Tool costs (Midjourney, Sora, Meta tools — pro-rated)</span><span class="value neg">− $35.00</span></div>
+    <div class="calc-row"><span class="label">Overhead allocation (15% of revenue)</span><span class="value neg">− $112.50</span></div>
+    <div class="calc-row total"><span class="label">Net Profit per Client</span><span class="value pos">$458.50 / month</span></div>
+    <div class="calc-row" style="border:none; padding-top:4px;"><span class="label" style="color:var(--ink3); font-size:13px;">Gross Margin</span><span class="value" style="color:var(--forest); font-size:13px; font-weight:700;">61%</span></div>
+  </div>
+
+  <div class="callout callout-gold">
+    <div class="callout-label">Margin Management Rule</div>
+    <p style="margin:0">If a service line runs below 40% gross margin, you either need to raise the price or reduce delivery scope. Never increase scope without increasing price. Scope creep is a profit killer disguised as client satisfaction.</p>
+  </div>
+
+  <h2>Capacity Planning Framework</h2>
+  <div class="formula">
+    <div class="formula-title">Team Capacity Calculation</div>
+    <div class="formula-body">
+      Total Billable Hours/Month = <span class="highlight">Team Members × Billable Hours per Person</span><br><br>
+      Hours Consumed per Client = (Management + Content + Communication) hrs<br><br>
+      Max Clients = <span class="highlight">Total Billable Hours ÷ Hours per Client</span>
+    </div>
+    <div class="formula-note">Reserve 20% of capacity for internal tasks, pitching, admin. If you hit 80% capacity: hire, automate, or raise prices to reduce demand.</div>
+  </div>
+
+  <h3>Sample Capacity Model (Solo Founder + 1 Contractor)</h3>
+  <table class="framework-table">
+    <thead><tr><th>Role</th><th>Monthly Hours</th><th>Billable %</th><th>Available Billable Hrs</th></tr></thead>
+    <tbody>
+      <tr><td>You (Founder)</td><td>160 hrs</td><td>60%</td><td>96 hrs</td></tr>
+      <tr><td>Contractor (content/ads)</td><td>80 hrs</td><td>80%</td><td>64 hrs</td></tr>
+      <tr><td colspan="3"><strong>Total Available</strong></td><td><strong>160 hrs/month</strong></td></tr>
+    </tbody>
+  </table>
+
+  <table class="framework-table" style="margin-top:16px">
+    <thead><tr><th>Package</th><th>Hours/Client/Month</th><th>Max Clients at Full Capacity</th><th>Max MRR</th></tr></thead>
+    <tbody>
+      <tr><td>Launch ($350)</td><td>~12 hrs</td><td>13 clients</td><td>~$4,550</td></tr>
+      <tr><td>Grow ($750)</td><td>~20 hrs</td><td>8 clients</td><td>~$6,000</td></tr>
+      <tr><td>Dominate ($1,500)</td><td>~32 hrs</td><td>5 clients</td><td>~$7,500</td></tr>
+      <tr><td><strong>Optimal Mix</strong></td><td>—</td><td>2 Launch + 4 Grow + 1 Dominate</td><td><strong>~$4,700</strong></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px; color:var(--ink3); margin-top:8px;">Optimal mix = 2 Launch (24 hrs) + 4 Grow (80 hrs) + 1 Dominate (32 hrs) = 136 hrs. Leaves 24 hrs buffer for BD and admin.</p>
+
+  <h2>Price Increase Cadence</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Every 2–3 new clients: increase prices 15–20%</h3>
+        <p>You have earned the right to raise prices with each new result you produce. Grandfathered existing clients stay at their rate for 6 months, then get a modest renewal increase (10%).</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>At 80% capacity: raise prices or pause intake</h3>
+        <p>When you are near full capacity, increase prices by 20–30% before taking new clients. This either creates natural filtering or justifies a hire. Never sacrifice quality by over-servicing.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Annually: full pricing review</h3>
+        <p>Every January, review all prices against: cost increases, market movement, your case study portfolio, and competitor positioning. Implement increases at renewal with 30 days notice.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- POSITIONING -->
+<div class="section" id="s-positioning">
+  <div class="page-label">Section 06</div>
+  <h1>Premium Positioning</h1>
+  <p class="lead">Positioning is the most powerful pricing lever you have. The same services can command 3× the price with the right positioning. This section shows you how to build premium perception systematically.</p>
+
+  <h2>The Premium Perception Stack</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Niche Specialization — "The Only Agency For Fashion Brands"</h3>
+        <p>Your niche (fashion/clothing brands) is a massive advantage. Lean into it completely. Every touchpoint — your website, proposals, case studies, social content — should scream "fashion brand specialists." A boutique owner looking for an agency should find you within 5 minutes and feel like you were built for them.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Named Proprietary Process</h3>
+        <p>Create a name for your system. Not "we do marketing" — but <strong>"The Fashion Growth Engine™"</strong> or <strong>"The Brand-to-Revenue Framework."</strong> A named process signals expertise, creates differentiation, and makes comparison impossible. Competitors don't have your system — they just have services.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Proof Architecture — Case Studies, Not Testimonials</h3>
+        <p>Testimonials say "they were great to work with." Case studies say "they took us from LKR 800K/month to LKR 1.6M/month in 90 days." Build 5–6 detailed case studies with before/after data, specific results, and client quotes. These alone can justify doubling your prices.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Scarcity — Limited Client Intake</h3>
+        <p>State clearly: "We work with a maximum of 8 fashion brand clients at any time." This creates real scarcity (which matches your capacity limits anyway) and elevates perceived exclusivity. Waitlists are even better — they signal demand.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Premium Visual Identity</h3>
+        <p>Your agency's own branding, proposals, and client reports must look premium. If your proposal looks like a Google Doc, clients will price you like a freelancer. Invest in a quality proposal template, a polished website, and branded reporting dashboards.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Strategic Authority Content</h3>
+        <p>Publish content that demonstrates expertise: LinkedIn breakdowns of fashion brand ad campaigns, Instagram posts showing before/after AI creative results, short-form videos explaining your process. Authority content reduces price sensitivity because clients already trust you before they talk to you.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Value Communication Framework</h2>
+  <p>When presenting pricing, always communicate value in this sequence:</p>
+  <div class="formula">
+    <div class="formula-title">The Value Ladder (Always Lead With This)</div>
+    <div class="formula-body">
+      1. <span class="highlight">The Problem Cost</span> — "Right now, without a proper system, you're likely leaving $X on the table monthly."<br>
+      2. <span class="highlight">The Outcome</span> — "Our system will build you X, Y, Z — here's what that typically produces for brands like yours."<br>
+      3. <span class="highlight">The Proof</span> — "Here's a similar brand we took from A to B in N weeks."<br>
+      4. <span class="highlight">The Investment</span> — "To get started, it's $X/month. Given the revenue opportunity, most clients recover this within the first 4–6 weeks."
+    </div>
+    <div class="formula-note">Always state price AFTER value has been established. Never lead with price.</div>
+  </div>
+
+  <h2>Handling Price Objections</h2>
+  <table class="framework-table">
+    <thead><tr><th>Objection</th><th>Reframe</th></tr></thead>
+    <tbody>
+      <tr><td>"That's too expensive"</td><td>"Compared to what? If this produces 3× your investment in revenue, is it still expensive? Let me show you what that math looks like for your brand."</td></tr>
+      <tr><td>"Agency X does it for less"</td><td>"They might — are they fashion specialists? Do they have AI content capabilities? Our specialization means results come faster and more consistently. What's the cost of a generic agency that takes 6 months to figure out your industry?"</td></tr>
+      <tr><td>"Can we start small?"</td><td>"Absolutely — our Launch tier is designed exactly for that. But I want to be transparent: the full results you're looking for come at the Grow level. Starting small is fine, but let's build toward that."</td></tr>
+      <tr><td>"I need to think about it"</td><td>"Totally fair. What's the main thing you're unsure about — budget, the approach, or something else? I'd rather address any doubts now than have you sit with uncertainty."</td></tr>
+      <tr><td>"I want guaranteed results"</td><td>"We don't guarantee outcomes because marketing is a system with many variables — but we guarantee our process, our effort, and we have a clear track record. Would you like to see our results from similar brands?"</td></tr>
+    </tbody>
+  </table>
+
+  <blockquote>
+    "The moment you start justifying your price, you've already lost the premium positioning battle. Premium agencies don't justify — they demonstrate. Case studies, results, and authority do the justifying for you."
+    <cite>— Core Principle of Premium Agency Positioning</cite>
+  </blockquote>
+
+  <h2>Increasing Margins Without Reducing Client Satisfaction</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon" style="background:#ddebd1">⚡</div>
+      <h3>AI-First Delivery</h3>
+      <p>Your AI tools (image gen, video gen, automation) dramatically reduce production time. A task that took 8 hours now takes 2. Price for the value delivered — not the time spent. Margin increases automatically.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#d4edf2">📋</div>
+      <h3>SOPs & Templates</h3>
+      <p>Build delivery SOPs for every service. First-time delivery is slow; 10th time is 3× faster. As you systemize, your cost-per-client drops while your price stays the same — margin grows passively.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#f5e9c4">🔁</div>
+      <h3>Batch Production</h3>
+      <p>Produce AI content in batches across clients. Midjourney prompt engineering for 5 fashion clients simultaneously is more efficient than 5 separate sessions. Hidden leverage.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#fce8d6">🚀</div>
+      <h3>Raise Prices, Not Scope</h3>
+      <p>When clients ask for more, quote add-ons — never expand the existing retainer "as a favour." Scope creep is a margin killer. Everything extra should have a price attached.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- DISCOVERY CALL -->
+<div class="section" id="s-discovery">
+  <div class="page-label">Section 07</div>
+  <h1>Discovery Call & Proposal System</h1>
+  <p class="lead">The discovery call is not a sales call — it's a diagnostic. Your job is to understand the client's situation deeply enough to prescribe the right solution with confidence. Confident prescriptions justify premium prices.</p>
+
+  <h2>Discovery Call Framework (45–60 min)</h2>
+
+  <h3>Phase 1: Business Context (10 min)</h3>
+  <div class="callout callout-teal">
+    <div class="callout-label">Questions to Ask</div>
+    <ul style="margin:0; padding-left:18px; font-size:14px; line-height:2.2; color:var(--ink2);">
+      <li>Tell me about your brand — what do you sell, who buys it, and what makes you different?</li>
+      <li>What are your current monthly sales? What does a good month vs. bad month look like?</li>
+      <li>Where is most of your revenue coming from right now — online, in-store, Instagram DMs?</li>
+      <li>What marketing have you tried before? What worked and what didn't?</li>
+    </ul>
+  </div>
+
+  <h3>Phase 2: Goal & Problem Discovery (15 min)</h3>
+  <div class="callout callout-teal">
+    <div class="callout-label">Questions to Ask</div>
+    <ul style="margin:0; padding-left:18px; font-size:14px; line-height:2.2; color:var(--ink2);">
+      <li>What's your biggest challenge right now in growing the brand?</li>
+      <li>If we're talking again in 6 months and everything has gone perfectly — what does that look like for you?</li>
+      <li>What's the #1 thing holding you back from reaching that goal right now?</li>
+      <li>Do you have a target revenue or growth number for the next 12 months?</li>
+    </ul>
+  </div>
+
+  <h3>Phase 3: Budget & Decision Process (10 min)</h3>
+  <div class="callout callout-teal">
+    <div class="callout-label">Questions to Ask</div>
+    <ul style="margin:0; padding-left:18px; font-size:14px; line-height:2.2; color:var(--ink2);">
+      <li>Have you worked with a marketing agency or freelancer before? What was the investment?</li>
+      <li>Do you have a monthly marketing budget in mind, or are you still figuring that out?</li>
+      <li>Is this a decision you can make, or does it need approval from someone else?</li>
+      <li>If we find the right solution today, how quickly could you get started?</li>
+    </ul>
+  </div>
+
+  <h3>Phase 4: Prescribe the Solution (15 min)</h3>
+  <div class="callout callout-gold">
+    <div class="callout-label">Your Framework</div>
+    <p style="margin:0; font-size:14px; color:var(--ink2);">Based on what you've shared, I can see two or three things that would move the needle most. Here's what I'd recommend… [present the package that fits their situation]. The investment for this is $X/month. Based on what you've told me about your revenue potential, clients in similar situations typically see [outcome] within [timeframe]. Does this feel aligned with what you're looking for?</p>
+  </div>
+
+  <h2>The Proposal System</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Send within 24 hours of discovery call</h3>
+        <p>Speed signals professionalism. A proposal sent 5 days later is a lukewarm one. Use a template — customize only the 20% that is client-specific.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Structure: Problem → Solution → Proof → Investment</h3>
+        <p>Open with a summary of the client's situation (shows you listened). Prescribe the solution (shows expertise). Show proof (case study relevant to their situation). Present the investment with payment terms and a clear CTA.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Present 2–3 options — never just 1</h3>
+        <p>If you present one price, clients debate "should I buy?" If you present three, they debate "which one?" Option 1: a scaled-back version. Option 2: your recommended package. Option 3: the full premium engagement. This is the anchoring principle in action.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Include a "Why Now" close</h3>
+        <p>Add a limited-time element or capacity note: "I have 2 onboarding slots open in [month]. I'd recommend locking in now to start during the seasonal period." This creates urgency without being manipulative — it's usually true.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Follow up 2–3 times, then disengage</h3>
+        <p>Day 2: "Any questions?" Day 5: Share a relevant case study. Day 10: "I'm about to finalize my schedule for next month — are you still interested?" After that, close the file and move on. Desperation kills pricing.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Negotiation Strategy</h2>
+  <table class="framework-table">
+    <thead><tr><th>Situation</th><th>Response Strategy</th></tr></thead>
+    <tbody>
+      <tr><td>Client asks for a discount</td><td>Never discount on price alone. Offer: "I can adjust the scope to fit that budget, but the price stays." Remove deliverables, not price.</td></tr>
+      <tr><td>Client wants to "start small"</td><td>Accept with a clear upgrade path built in. "Let's start with Launch for 3 months. If you hit X benchmark, we move to Grow — and we'll credit your first month's difference."</td></tr>
+      <tr><td>Client wants performance-based only</td><td>"I understand that goal. We work on a base fee model with performance bonuses. Here's why: base fee ensures we can invest proper resources. Without it, we'd have to cut corners."</td></tr>
+      <tr><td>Client compares to freelancer pricing</td><td>"A freelancer is one person handling everything. We're a dedicated team with AI systems built for fashion brands. That's why our outcomes are different."</td></tr>
+      <tr><td>Client pushes on contract length</td><td>Never go month-to-month at launch. Minimum 3 months. "Results in ads and content compound over time — the first 4–6 weeks are always the learning phase. A 3-month commitment gives us time to actually deliver."</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- UPSELLS & LTV -->
+<div class="section" id="s-upsells">
+  <div class="page-label">Section 08</div>
+  <h1>Upsells, Retainers & Client LTV</h1>
+  <p class="lead">Acquiring a new client costs 5–7× more than retaining and growing an existing one. Your most valuable revenue is already in your client list — you just need a system to unlock it.</p>
+
+  <h2>Client Lifetime Value Formula</h2>
+  <div class="formula">
+    <div class="formula-title">LTV Calculation</div>
+    <div class="formula-body">
+      LTV = <span class="highlight">Average Monthly Retainer × Average Client Lifespan (months)</span><br><br>
+      Example: $750/mo × 18 months = <span class="highlight">$13,500 LTV per client</span><br><br>
+      With upsells: $750 base + $250 avg add-ons × 18 months = <span class="highlight">$18,000 LTV</span>
+    </div>
+    <div class="formula-note">Every month you extend a client relationship and every add-on you sell compounds your LTV. Increasing average lifespan from 12 to 18 months on a $750 client = $4,500 additional revenue — at zero acquisition cost.</div>
+  </div>
+
+  <h2>The Upsell Ladder for Fashion Brand Clients</h2>
+  <table class="framework-table">
+    <thead><tr><th>Timing</th><th>Upsell Opportunity</th><th>Price</th><th>Trigger</th></tr></thead>
+    <tbody>
+      <tr><td>Month 1–2</td><td>AI Brand Shoot add-on (seasonal collection)</td><td>$150–200</td><td>"Your new collection drop needs strong visual content"</td></tr>
+      <tr><td>Month 2–3</td><td>WhatsApp automation upgrade</td><td>$100–150/mo</td><td>"You're getting inquiry volume — let's automate it"</td></tr>
+      <tr><td>Month 3</td><td>Package upgrade (Launch → Grow)</td><td>Tier difference</td><td>Results are showing; time to scale budget and scope</td></tr>
+      <tr><td>Month 3–4</td><td>AI Sales Agent setup</td><td>$400 setup</td><td>"You have website traffic — let's convert more of it"</td></tr>
+      <tr><td>Month 4–6</td><td>AI Video Commercial (seasonal/campaign)</td><td>$250–350</td><td>Upcoming campaign, sale period, or product launch</td></tr>
+      <tr><td>Month 6+</td><td>Full Conversion System audit and rebuild</td><td>$600–800</td><td>"Your ads are good, now let's fix the landing experience"</td></tr>
+      <tr><td>Month 6+</td><td>Website redesign / e-commerce build</td><td>$800–1,500</td><td>Outgrown current site; need full e-com capability</td></tr>
+      <tr><td>Annually</td><td>Brand Strategy + Annual Campaign Planning session</td><td>$300–500</td><td>Year-end review; position as forward-thinking partner</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The Retention System</h2>
+  <div class="two-col">
+    <div>
+      <h3>Monthly Touchpoints</h3>
+      <ul style="color:var(--ink2); padding-left:18px; font-size:14px; line-height:2.2;">
+        <li>Monthly performance report (clear, visual, branded)</li>
+        <li>Monthly strategy call (30 min min)</li>
+        <li>Proactive recommendations (before they ask)</li>
+        <li>Celebrate client wins publicly (with permission)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Quarterly Touchpoints</h3>
+      <ul style="color:var(--ink2); padding-left:18px; font-size:14px; line-height:2.2;">
+        <li>Quarterly business review (QBR) — full results recap</li>
+        <li>Next 90-day roadmap proposal</li>
+        <li>Upsell conversation — "here's what's next"</li>
+        <li>Proactive renewal discussion before contract ends</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>The Annual Revenue Model (Target State)</h2>
+  <div class="calc-box">
+    <h4 style="margin:0 0 16px">8-Client Roster Target (Year 2)</h4>
+    <div class="calc-row"><span class="label">2 × Launch clients @ $350/mo</span><span class="value pos">$700/mo</span></div>
+    <div class="calc-row"><span class="label">4 × Grow clients @ $750/mo</span><span class="value pos">$3,000/mo</span></div>
+    <div class="calc-row"><span class="label">2 × Dominate clients @ $1,500/mo</span><span class="value pos">$3,000/mo</span></div>
+    <div class="calc-row"><span class="label">Average upsells/add-ons per month</span><span class="value pos">$800/mo</span></div>
+    <div class="calc-row total"><span class="label">Total Monthly Recurring Revenue</span><span class="value pos">$7,500 MRR</span></div>
+    <div class="calc-row" style="border:none; padding-top:4px;"><span class="label" style="font-size:13px; color:var(--ink3)">Annualized Revenue</span><span class="value" style="color:var(--forest); font-size:13px; font-weight:700;">$90,000/year</span></div>
+  </div>
+
+  <h2>Client Success System</h2>
+  <div class="callout callout-forest">
+    <div class="callout-label">The Most Important Retention Rule</div>
+    <p style="margin:0">The best retention tool is results. But <strong>results that aren't communicated are invisible.</strong> Clients cancel not because they aren't getting results — they cancel because they don't realize they are. Your monthly report must make progress undeniable: before/after creatives, revenue attribution, growth charts. Make the value visible every single month.</p>
+  </div>
+</div>
+
+
+<!-- SCALING -->
+<div class="section" id="s-scaling">
+  <div class="page-label">Section 09</div>
+  <h1>Scaling & International Transition</h1>
+  <p class="lead">Scaling is not about doing more — it's about doing the same things better, with more leverage. International expansion is a positioning shift before it's a marketing shift.</p>
+
+  <h2>The 4-Phase Scaling Roadmap</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Phase 1 (Now — 6 months): Prove the Model Locally</h3>
+        <p>Focus exclusively on acquiring 5–8 local fashion brand clients. Prove your delivery system works. Document 3–5 case studies with specific numbers. Build your proposal and onboarding SOPs. Goal: LKR 750,000–1,200,000 MRR (approx $2,500–$4,000). No international work yet.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Phase 2 (6–12 months): Productize and Automate</h3>
+        <p>Systematize every delivery process. Hire 1–2 fractional team members (content producer, ads specialist). Build a client portal and reporting dashboard. Launch a case study-rich website targeting fashion brands. Begin LinkedIn authority content. Goal: Achieve $7,500+ MRR.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Phase 3 (12–18 months): Enter Regional and Emerging Markets</h3>
+        <p>Target fashion brands in South/Southeast Asia (India, Bangladesh, Indonesia, Malaysia) — markets where your fashion niche expertise and AI capabilities are differentiating. Use LinkedIn outreach, cold email, and organic content. Case studies from Sri Lanka carry weight in similar-stage markets. Price at slight premium to local agencies.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h3>Phase 4 (18–30 months): Western Market Penetration</h3>
+        <p>Target small-to-mid-size fashion brands in UK, USA, Australia where your USD pricing is competitive and your AI capabilities are differentiated. Your proof base from Asia-Pacific markets provides credibility. Focus on cold outreach, SEO (fashion brand marketing agency), and Instagram/LinkedIn authority. Position as a global fashion growth studio.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>International Pricing Strategy</h2>
+  <table class="framework-table">
+    <thead><tr><th>Market</th><th>Pricing Approach</th><th>Launch Tier</th><th>Grow Tier</th><th>Key Differentiator</th></tr></thead>
+    <tbody>
+      <tr><td>Sri Lanka (Local)</td><td>LKR-based, local anchor</td><td>LKR 110K/mo</td><td>LKR 237K/mo</td><td>Local expertise + AI novelty</td></tr>
+      <tr><td>South Asia (India, BD)</td><td>USD or local currency + 15% premium to local</td><td>$300–400/mo</td><td>$700–900/mo</td><td>Fashion niche specialist + AI creative</td></tr>
+      <tr><td>SE Asia (MY, ID, PH)</td><td>USD standard</td><td>$350–450/mo</td><td>$800–1,000/mo</td><td>Regional understanding + premium AI stack</td></tr>
+      <tr><td>Western Markets (US, UK, AU)</td><td>USD full rate</td><td>$500–700/mo</td><td>$1,200–1,800/mo</td><td>Cost-efficient premium AI execution vs. local agencies</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Outbound Prospecting for International Clients</h2>
+  <div class="two-col">
+    <div>
+      <h3>LinkedIn Outbound (B2B)</h3>
+      <div class="steps" style="margin-top:12px">
+        <div class="step" style="margin-bottom:12px">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h3 style="font-size:14px">Target: Founders & CMOs of fashion brands with 10K–200K Instagram followers</h3>
+          </div>
+        </div>
+        <div class="step" style="margin-bottom:12px">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h3 style="font-size:14px">Warm approach: comment on their posts for 2 weeks, then DM with insight, not a pitch</h3>
+          </div>
+        </div>
+        <div class="step" style="margin-bottom:12px">
+          <div class="step-num"></div>
+          <div class="step-content">
+            <h3 style="font-size:14px">Lead with a quick audit: "I noticed X about your ads — here's what I'd change." Then offer a call.</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Cold Email (Direct)</h3>
+      <div class="callout callout-teal" style="margin-top:12px">
+        <div class="callout-label">Email Formula</div>
+        <p style="margin:0; font-size:13px; color:var(--ink2);">Line 1: Specific compliment on their brand/product (shows research).<br><br>Line 2: One sharp observation about a gap or opportunity in their current marketing.<br><br>Line 3: Your proof point — one result from a similar brand.<br><br>CTA: "Worth a 20-min call to see if there's a fit?"</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Preventing Commodity as You Scale</h2>
+  <div class="callout callout-rose">
+    <div class="callout-label">Scale Risk to Manage</div>
+    <p style="margin:0">As you grow, the temptation is to take any client, in any niche, to fill capacity. <strong>Resist this.</strong> Every client outside your fashion niche dilutes your positioning and costs more to serve (learning curve, no repeatable process). A full roster of fashion clients at $750 is worth more than a mixed roster at $600 average because the fashion clients come faster, stay longer, and refer others in the same niche.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon" style="background:#ddebd1">📊</div>
+      <h3>Build a Niche Benchmark Report</h3>
+      <p>Publish an annual "State of Fashion Brand Marketing" report using anonymized client data. This creates massive authority, generates press, and attracts inbound leads internationally.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#d4edf2">🤝</div>
+      <h3>Strategic Partnerships</h3>
+      <p>Partner with fashion photographers, e-commerce consultants, fashion PR agencies, and retail consultants. They serve the same client, need your services, and can refer — especially in foreign markets where you have no network yet.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#f5e9c4">🌐</div>
+      <h3>Referral Engine</h3>
+      <p>Happy fashion brand clients know other fashion brand clients. Build a referral program: "Refer a brand, receive one month of complimentary service or $X credit." Niche networks are tight — one great referral source can fill your pipeline.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="callout callout-gold">
+    <div class="callout-label">Final Strategic Principle</div>
+    <p style="margin:0; font-size:15px; line-height:1.8;"><strong>The agencies that command premium prices in perpetuity are the ones that stay obsessively focused on one niche, build deeper expertise than anyone else, produce documented results, and communicate that value relentlessly.</strong> Your fashion niche, combined with AI production capabilities, is genuinely differentiated. The work now is not to find a better service — it is to build the proof, the system, and the reputation that makes your price obvious.</p>
+  </div>
+</div>
+
+</main>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const sec = document.getElementById('s-' + id);
+  if (sec) sec.classList.add('active');
+  const links = document.querySelectorAll('.nav-link');
+  links.forEach(l => {
+    if (l.getAttribute('onclick') && l.getAttribute('onclick').includes("'" + id + "'")) {
+      l.classList.add('active');
+    }
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  return false;
+}
+// Smooth nav active state
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+  });
+});
+</script>
+</body>
+</html>
